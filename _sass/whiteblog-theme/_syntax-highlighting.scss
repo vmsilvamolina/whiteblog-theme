@@ -1,67 +1,49 @@
+// Lavender ink — syntax theme built on the blog palette.
+// keyword: theme violet · function/class: periwinkle · constant/number: orchid
+// string: warm sand (single warm accent) · operator/punctuation: muted
 .highlight {
   pre { background-color: var(--color-code-bg); }
-  .hll { background-color: var(--color-code-bg); }
-  .c { color: var(--syn-comment) } /* Comment */
-  .err { color: var(--color-danger) } /* Error */
-  .k { color: var(--syn-keyword) } /* Keyword */
-  .l { color: var(--syn-number) } /* Literal */
-  .n { color: var(--syn-text) } /* Name */
-  .o { color: var(--syn-operator) } /* Operator */
-  .p { color: var(--syn-text) } /* Punctuation */
-  .cm { color: var(--syn-comment) } /* Comment.Multiline */
-  .cp { color: var(--syn-comment) } /* Comment.Preproc */
-  .c1 { color: var(--syn-comment) } /* Comment.Single */
-  .cs { color: var(--syn-comment) } /* Comment.Special */
-  .ge { font-style: italic } /* Generic.Emph */
-  .gs { font-weight: bold } /* Generic.Strong */
-  .kc { color: var(--syn-keyword) } /* Keyword.Constant */
-  .kd { color: var(--syn-keyword) } /* Keyword.Declaration */
-  .kn { color: var(--syn-operator) } /* Keyword.Namespace */
-  .kp { color: var(--syn-keyword) } /* Keyword.Pseudo */
-  .kr { color: var(--syn-keyword) } /* Keyword.Reserved */
-  .kt { color: var(--syn-keyword) } /* Keyword.Type */
-  .ld { color: var(--syn-string) } /* Literal.Date */
-  .m { color: var(--syn-number) } /* Literal.Number */
-  .s { color: var(--syn-string) } /* Literal.String */
-  .gp { color: var(--syn-keyword); user-select: none } /* Generic.Prompt */
-  .go { color: var(--syn-comment) } /* Generic.Output */
-  .na { color: var(--syn-function) } /* Name.Attribute */
-  .nb { color: var(--syn-text) } /* Name.Builtin */
-  .nc { color: var(--syn-function) } /* Name.Class */
-  .no { color: var(--syn-keyword) } /* Name.Constant */
-  .nd { color: var(--syn-function) } /* Name.Decorator */
-  .ni { color: var(--syn-text) } /* Name.Entity */
-  .ne { color: var(--syn-function) } /* Name.Exception */
-  .nf { color: var(--syn-function) } /* Name.Function */
-  .nl { color: var(--syn-text) } /* Name.Label */
-  .nn { color: var(--syn-text) } /* Name.Namespace */
-  .nx { color: var(--syn-function) } /* Name.Other */
-  .py { color: var(--syn-text) } /* Name.Property */
-  .nt { color: var(--syn-operator) } /* Name.Tag */
-  .nv { color: var(--syn-text) } /* Name.Variable */
-  .ow { color: var(--syn-operator) } /* Operator.Word */
-  .w { color: var(--syn-text) } /* Text.Whitespace */
-  .mf { color: var(--syn-number) } /* Literal.Number.Float */
-  .mh { color: var(--syn-number) } /* Literal.Number.Hex */
-  .mi { color: var(--syn-number) } /* Literal.Number.Integer */
-  .mo { color: var(--syn-number) } /* Literal.Number.Oct */
-  .sb { color: var(--syn-string) } /* Literal.String.Backtick */
-  .sc { color: var(--syn-string) } /* Literal.String.Char */
-  .sd { color: var(--syn-string) } /* Literal.String.Doc */
-  .s2 { color: var(--syn-string) } /* Literal.String.Double */
-  .se { color: var(--syn-number) } /* Literal.String.Escape */
-  .sh { color: var(--syn-string) } /* Literal.String.Heredoc */
-  .si { color: var(--syn-string) } /* Literal.String.Interpol */
-  .sx { color: var(--syn-string) } /* Literal.String.Other */
-  .sr { color: var(--syn-string) } /* Literal.String.Regex */
-  .s1 { color: var(--syn-string) } /* Literal.String.Single */
-  .ss { color: var(--syn-string) } /* Literal.String.Symbol */
-  .bp { color: var(--syn-text) } /* Name.Builtin.Pseudo */
-  .vc { color: var(--syn-text) } /* Name.Variable.Class */
-  .vg { color: var(--syn-text) } /* Name.Variable.Global */
-  .vi { color: var(--syn-text) } /* Name.Variable.Instance */
-  .il { color: var(--syn-number) } /* Literal.Number.Integer.Long */
-  .gu { color: var(--syn-comment); } /* Generic.Subheading & Diff Unified/Comment? */
-  .gd { color: var(--syn-operator); } /* Generic.Deleted & Diff Deleted */
-  .gi { color: var(--syn-added); } /* Generic.Inserted & Diff Inserted */
+  .hll { background-color: color-mix(in srgb, var(--syn-keyword) 14%, transparent); }
+
+  // Comments
+  .c, .ch, .cm, .c1, .cs, .cd { color: var(--syn-comment); font-style: italic; }
+  .cp, .cpf { color: var(--syn-keyword); }
+
+  // Errors
+  .err { color: var(--syn-deleted); }
+
+  // Keywords
+  .k, .kd, .kn, .kp, .kr, .kv, .ow { color: var(--syn-keyword); }
+  .kt { color: var(--syn-function); }
+  .kc { color: var(--syn-number); }
+
+  // Names
+  .n, .nn, .nl, .ni, .nv, .vc, .vg, .vi, .vm, .py, .bp, .w { color: var(--syn-text); }
+  .nf, .fm, .nc, .ne, .nx, .nb { color: var(--syn-function); }
+  .nd { color: var(--syn-function); font-style: italic; }
+  .na { color: var(--syn-attr); }
+  .no { color: var(--syn-number); }
+  .nt { color: var(--syn-keyword); }
+
+  // Literals
+  .l, .ld { color: var(--syn-string); }
+  .m, .mb, .mf, .mh, .mi, .mo, .mx, .il { color: var(--syn-number); }
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .sx, .s1 { color: var(--syn-string); }
+  .sd { font-style: italic; }
+  .sr, .se { color: var(--syn-number); }
+  .ss { color: var(--syn-number); }
+  .si { color: var(--syn-keyword); }
+
+  // Operators & punctuation
+  .o, .p { color: var(--syn-operator); }
+
+  // Generic (diff, shell, markdown)
+  .gd { color: var(--syn-deleted); }
+  .gi { color: var(--syn-added); }
+  .gh, .gu { color: var(--syn-keyword); font-weight: 600; }
+  .gp { color: var(--syn-keyword); user-select: none; }
+  .go { color: var(--syn-comment); }
+  .gr, .gt { color: var(--syn-deleted); }
+  .ge { font-style: italic; }
+  .gs { font-weight: bold; }
 }

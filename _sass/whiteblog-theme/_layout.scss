@@ -7,6 +7,7 @@
   --color-highlight: #C7B2FA;
   --color-code: #6B38D4;
   --color-code-bg: #1E1B2B;
+  --color-code-border: #1E1B2B;
   --color-notice: #E3DEF0;
   --color-success: #28a745;
   --color-blockquote: #6B38D4;
@@ -18,14 +19,16 @@
   --font-main: 'Geist', system-ui, -apple-system, sans-serif;
   --font-heading: 'Geist', system-ui, -apple-system, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --syn-text: #E9E7F1;
-  --syn-comment: #7C7893;
-  --syn-keyword: #BFA2FF;
-  --syn-operator: #F08DB8;
-  --syn-string: #F5C98A;
-  --syn-number: #F2A98A;
-  --syn-function: #8FD3FF;
-  --syn-added: #A6D9A0;
+  --syn-text: #DEDAEC;
+  --syn-comment: #7F7A99;
+  --syn-keyword: #B794FF;
+  --syn-function: #A5B8FF;
+  --syn-attr: #93C5E8;
+  --syn-string: #E9CB9F;
+  --syn-number: #F5A3C7;
+  --syn-operator: #9A95B3;
+  --syn-added: #93D8B8;
+  --syn-deleted: #FF94A8;
   --container-width: 90%;
   --transition-default: all 0.3s ease-in-out;
 }
@@ -38,7 +41,8 @@
   --color-dark: #9590AD;
   --color-highlight: #4C2FA0;
   --color-code: #B794FF;
-  --color-code-bg: #191724;
+  --color-code-bg: #1C1A26;
+  --color-code-border: #3A3749;
   --color-notice: #403D52;
   --color-blockquote: #B794FF;
   --color-warning-bg: #3a2e10;
@@ -650,6 +654,7 @@ blockquote.callout-danger {
   padding: 1rem 1rem;
   overflow: auto;
   background-color: var(--color-code-bg);
+  border: 1px solid var(--color-code-border);
   color: var(--syn-text);
   white-space: pre-wrap;
   min-width: 100%;
@@ -823,7 +828,7 @@ svg {
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 50%;
-  background-color: var(--syn-operator);
+  background-color: var(--syn-deleted);
 
   &:nth-child(2) {
     background-color: var(--syn-string);
