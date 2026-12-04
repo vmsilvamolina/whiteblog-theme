@@ -35,7 +35,7 @@
   .si { color: var(--syn-keyword); }
 
   // Operators & punctuation
-  .o, .p { color: var(--syn-operator); }
+  .o, .p, .pi { color: var(--syn-operator); }
 
   // Generic (diff, shell, markdown)
   .gd { color: var(--syn-deleted); }

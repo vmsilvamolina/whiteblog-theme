@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Optional filename in the code block header, set with `{: data-title="_config.yml"}` after a fenced block; the copy button's label includes it
 - Code block header with the language label and the copy button; shell blocks (`bash`, `sh`, `zsh`, `console`, `powershell`…) show a terminal icon and a `terminal` label
 - Shell prompts (`$`) are highlighted, not selectable and left out when copying
 - Inline `code` renders as a tinted chip
@@ -13,7 +14,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - New "lavender ink" syntax theme built on the blog palette, with a light variant for light mode and a dark variant for dark mode and the 404 terminal
 - Code blocks follow the site theme (light block in light mode, bordered block in dark mode); the 404 terminal stays dark as the only window-style illustration
-- Missing Rouge token classes styled (`.sa`, `.dl`, `.cpf`, `.fm`, `.kv`, `.mb`, `.gh`, `.gt`…)
+- Missing Rouge token classes styled (`.sa`, `.dl`, `.cpf`, `.fm`, `.kv`, `.mb`, `.gh`, `.gt`, `.pi`…)
 
 ## [0.7.0] - 2026-11-25
 

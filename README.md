@@ -32,6 +32,9 @@ estimates, and pluggable comment providers.
 - **Accessibility** — skip link, ARIA labels, accessible pagination,
   keyboard-dismissable mobile nav, WCAG AA contrast.
 - **Callouts** — Obsidian-style `> [!note]` blocks (see [Callouts](#callouts)).
+- **Code blocks** — custom light/dark syntax theme, language label, copy
+  button, optional filename and terminal-style shell blocks (see
+  [Code blocks](#code-blocks)).
 - **Comments** — Disqus, Cusdis or Giscus, selected in `_config.yml`.
 - **Analytics** — optional Google Analytics 4.
 
@@ -210,6 +213,27 @@ Unknown types render as `note` with the type as title. The foldable markers
 Jekyll does not load plugins from a gem theme: copy `_plugins/callouts.rb` into
 your site's `_plugins/` folder. Like any custom plugin, it does not run on
 GitHub Pages' `--safe` build.
+
+## Code blocks
+
+Fenced code blocks get a header with the language and a copy button. Shell
+languages (`bash`, `sh`, `zsh`, `console`, `powershell`…) are labelled
+`terminal`, and their `$` prompts are highlighted and left out when copying.
+
+To show a filename, add a kramdown attribute right after the closing fence:
+
+````markdown
+```yaml
+comments:
+  provider: "giscus"
+```
+{: data-title="_config.yml"}
+````
+
+The filename replaces the label on the left and the language moves next to the
+copy button. On shell blocks it can hold a working directory instead
+(`{: data-title="~/blog"}`). It only works with fenced blocks, not with the
+`{% highlight %}` Liquid tag.
 
 ## Development
 

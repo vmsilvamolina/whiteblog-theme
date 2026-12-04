@@ -10,6 +10,10 @@ const terminalSVG = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke=
   <path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>
 </svg>`;
 
+const fileSVG = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>
+</svg>`;
+
 const SHELL_LANGS = ["bash", "sh", "shell", "zsh", "console", "shell-session", "terminal", "powershell", "ps1"];
 
 function getCodeLang(container) {
@@ -37,27 +41,41 @@ document.querySelectorAll(".highlight:not(.terminal .highlight) > pre").forEach(
   const header = document.createElement("div");
   header.className = "code-header";
 
+  // Optional filename, set in Markdown with {: data-title="path/to/file"}
+  const wrapper = container.closest(".highlighter-rouge") || container;
+  const title = wrapper.dataset.title;
+  const isShell = SHELL_LANGS.includes(lang);
+  const langLabel = isShell ? "terminal" : !lang || lang === "plaintext" ? "text" : lang;
+  if (isShell) markShellPrompts(block);
+
   const meta = document.createElement("div");
   meta.className = "code-meta";
-  const isShell = SHELL_LANGS.includes(lang);
-  if (isShell) {
-    meta.insertAdjacentHTML("beforeend", terminalSVG);
-    markShellPrompts(block);
-  }
+  if (isShell) meta.insertAdjacentHTML("beforeend", terminalSVG);
+  else if (title) meta.insertAdjacentHTML("beforeend", fileSVG);
   const label = document.createElement("span");
-  label.className = "code-lang";
-  label.textContent = isShell ? "terminal" : !lang || lang === "plaintext" ? "text" : lang;
+  label.className = title ? "code-title" : "code-lang";
+  label.textContent = title || langLabel;
   meta.appendChild(label);
   header.appendChild(meta);
 
+  const actions = document.createElement("div");
+  actions.className = "code-actions";
+  if (title && !isShell) {
+    const langTag = document.createElement("span");
+    langTag.className = "code-lang";
+    langTag.textContent = langLabel;
+    actions.appendChild(langTag);
+  }
   if (navigator.clipboard) {
     const button = document.createElement("button");
     button.type = "button";
     button.innerHTML = copyButtonSVG;
-    button.setAttribute("aria-label", "Copy code");
+    button.dataset.label = title ? `Copy ${title}` : "Copy code";
+    button.setAttribute("aria-label", button.dataset.label);
     button.classList.add("copy-btn");
-    header.appendChild(button);
+    actions.appendChild(button);
   }
+  header.appendChild(actions);
 
   container.classList.add("has-header");
   container.insertBefore(header, block);
@@ -84,6 +102,7 @@ async function copyCode(block, button) {
     prompt.remove();
   });
   const text = code.textContent.trimEnd();
+  const label = button.dataset.label || "Copy code";
 
   try {
     await navigator.clipboard.writeText(text);
@@ -93,7 +112,7 @@ async function copyCode(block, button) {
 
     setTimeout(() => {
       button.innerHTML = copyButtonSVG;
-      button.setAttribute("aria-label", "Copy code");
+      button.setAttribute("aria-label", label);
       button.classList.remove("copy-success");
     }, 1000);
   } catch (err) {
