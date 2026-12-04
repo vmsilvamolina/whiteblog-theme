@@ -6,27 +6,84 @@ const checkmarkSVG = `Copied <svg xmlns="http://www.w3.org/2000/svg" width="16" 
   <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/>
 </svg>`;
 
-if (navigator.clipboard) {
-  document.querySelectorAll(".highlight:not(.terminal .highlight) pre").forEach((block) => {
+const terminalSVG = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>
+</svg>`;
+
+const SHELL_LANGS = ["bash", "sh", "shell", "zsh", "console", "shell-session", "terminal", "powershell", "ps1"];
+
+function getCodeLang(container) {
+  const code = container.querySelector("code");
+  if (code && code.dataset.lang) return code.dataset.lang;
+  const holder = container.closest('[class*="language-"]') || code;
+  const match = holder && holder.className.match(/language-([\w-]+)/);
+  return match ? match[1] : "";
+}
+
+// Rouge's bash lexer tags a leading "$ " as a variable: turn it into a prompt
+function markShellPrompts(block) {
+  block.querySelectorAll("code .nv").forEach((span) => {
+    const prev = span.previousSibling;
+    const atLineStart = !prev || /\n$/.test(prev.textContent);
+    if (atLineStart && /^[$#]\s?$/.test(span.textContent)) {
+      span.className = "gp";
+    }
+  });
+}
+
+document.querySelectorAll(".highlight:not(.terminal .highlight) > pre").forEach((block) => {
+  const container = block.parentElement;
+  const lang = getCodeLang(container).toLowerCase();
+  const header = document.createElement("div");
+  header.className = "code-header";
+
+  const meta = document.createElement("div");
+  meta.className = "code-meta";
+  const isShell = SHELL_LANGS.includes(lang);
+  if (isShell) {
+    meta.insertAdjacentHTML("beforeend", terminalSVG);
+    markShellPrompts(block);
+  }
+  const label = document.createElement("span");
+  label.className = "code-lang";
+  label.textContent = isShell ? "terminal" : !lang || lang === "plaintext" ? "text" : lang;
+  meta.appendChild(label);
+  header.appendChild(meta);
+
+  if (navigator.clipboard) {
     const button = document.createElement("button");
+    button.type = "button";
     button.innerHTML = copyButtonSVG;
     button.setAttribute("aria-label", "Copy code");
     button.classList.add("copy-btn");
-    block.style.position = "relative";
-    block.appendChild(button);
-  });
+    header.appendChild(button);
+  }
 
+  container.classList.add("has-header");
+  container.insertBefore(header, block);
+});
+
+if (navigator.clipboard) {
   document.addEventListener("click", async (e) => {
     const button = e.target.closest(".copy-btn");
     if (!button) return;
-    const block = button.closest("pre");
+    const block = button.closest(".has-header")?.querySelector("pre");
     if (block) await copyCode(block, button);
   });
 }
 
 async function copyCode(block, button) {
-  let code = block.querySelector("code");
-  let text = code.innerText;
+  // Copy without shell prompts
+  const code = block.querySelector("code").cloneNode(true);
+  code.querySelectorAll(".gp").forEach((prompt) => {
+    const next = prompt.nextSibling;
+    if (next && /^ /.test(next.textContent)) {
+      if (next.nodeType === Node.TEXT_NODE) next.textContent = next.textContent.slice(1);
+      else next.firstChild.textContent = next.firstChild.textContent.slice(1);
+    }
+    prompt.remove();
+  });
+  const text = code.textContent.trimEnd();
 
   try {
     await navigator.clipboard.writeText(text);

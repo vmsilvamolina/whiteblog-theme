@@ -1,3 +1,19 @@
+// Lavender ink, dark variant: dark theme + 404 terminal illustration
+@mixin syntax-dark {
+  --color-code-bg: #1C1A26;
+  --color-code-border: #3A3749;
+  --syn-text: #DEDAEC;
+  --syn-comment: #7F7A99;
+  --syn-keyword: #B794FF;
+  --syn-function: #A5B8FF;
+  --syn-attr: #93C5E8;
+  --syn-string: #E9CB9F;
+  --syn-number: #F5A3C7;
+  --syn-operator: #9A95B3;
+  --syn-added: #93D8B8;
+  --syn-deleted: #FF94A8;
+}
+
 :root {
   --color-bg: #FAF9FD;
   --color-accent: #C7B2FA;
@@ -6,8 +22,8 @@
   --color-dark: #6A6580;
   --color-highlight: #C7B2FA;
   --color-code: #6B38D4;
-  --color-code-bg: #1E1B2B;
-  --color-code-border: #1E1B2B;
+  --color-code-bg: #F3F0FA;
+  --color-code-border: #E3DEF0;
   --color-notice: #E3DEF0;
   --color-success: #28a745;
   --color-blockquote: #6B38D4;
@@ -19,16 +35,16 @@
   --font-main: 'Geist', system-ui, -apple-system, sans-serif;
   --font-heading: 'Geist', system-ui, -apple-system, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --syn-text: #DEDAEC;
-  --syn-comment: #7F7A99;
-  --syn-keyword: #B794FF;
-  --syn-function: #A5B8FF;
-  --syn-attr: #93C5E8;
-  --syn-string: #E9CB9F;
-  --syn-number: #F5A3C7;
-  --syn-operator: #9A95B3;
-  --syn-added: #93D8B8;
-  --syn-deleted: #FF94A8;
+  --syn-text: #2A2540;
+  --syn-comment: #6E6888;
+  --syn-keyword: #6B38D4;
+  --syn-function: #3550C4;
+  --syn-attr: #1C6A8F;
+  --syn-string: #8F5410;
+  --syn-number: #B02D74;
+  --syn-operator: #6A6580;
+  --syn-added: #1E7A52;
+  --syn-deleted: #C0304B;
   --container-width: 90%;
   --transition-default: all 0.3s ease-in-out;
 }
@@ -41,8 +57,6 @@
   --color-dark: #9590AD;
   --color-highlight: #4C2FA0;
   --color-code: #B794FF;
-  --color-code-bg: #1C1A26;
-  --color-code-border: #3A3749;
   --color-notice: #403D52;
   --color-blockquote: #B794FF;
   --color-warning-bg: #3a2e10;
@@ -50,6 +64,7 @@
   --color-warning-border: #5a4820;
   --color-warning-icon: #f0c040;
   --color-danger: #ff6b6b;
+  @include syntax-dark;
 }
 
 .sr-only {
@@ -588,6 +603,12 @@ code {
   word-wrap: break-word;
 }
 
+:not(pre) > code {
+  padding: 0.1em 0.4em;
+  border-radius: 0.25rem;
+  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+
 blockquote {
   border-top: 1px solid var(--color-blockquote);
   padding: 0.5em 1.25em;
@@ -656,30 +677,102 @@ blockquote.callout-danger {
   background-color: var(--color-code-bg);
   border: 1px solid var(--color-code-border);
   color: var(--syn-text);
+  line-height: 1.6;
   white-space: pre-wrap;
   min-width: 100%;
 }
 
 .highlight pre code {
+  display: block;
   color: inherit;
 }
 
-.highlight pre button,
-.copy-btn {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0.25rem;
-  color: var(--syn-text);
+.highlight.has-header {
+  display: block;
+  border: 1px solid var(--color-code-border);
+  border-radius: 0.25rem;
+  overflow: hidden;
+  background-color: var(--color-code-bg);
 }
 
-.highlight pre button.copy-success {
+.highlight.has-header > pre {
+  margin: 0;
+  padding-top: 0.25rem;
+  border: 0;
+  border-radius: 0;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.5rem 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--syn-comment);
+}
+
+.code-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.code-meta svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.code-lang {
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  background: none;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--syn-comment);
+  transition: color 0.2s ease-in-out;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--syn-text);
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.copy-btn.copy-success {
   background-color: var(--color-success);
   color: var(--color-bg);
-  border-radius: 4px;
+}
+
+.highlight .gd,
+.highlight .gi {
+  display: block;
+  margin: 0 -1rem;
+  padding: 0 1rem;
+}
+
+.highlight .gd {
+  background-color: color-mix(in srgb, var(--syn-deleted) 14%, transparent);
+}
+
+.highlight .gi {
+  background-color: color-mix(in srgb, var(--syn-added) 14%, transparent);
 }
 
 .post .text-justify#content ol {
@@ -810,6 +903,7 @@ svg {
 }
 
 .terminal {
+  @include syntax-dark;
   width: 100%;
   max-width: 44rem;
   border-radius: 0.75rem;
@@ -845,6 +939,7 @@ svg {
 
 .terminal .highlight pre {
   margin: 0;
+  border: 0;
   padding: 1.25rem 1.5rem 1.75rem;
   font-size: 1.15rem;
   line-height: 1.8;
