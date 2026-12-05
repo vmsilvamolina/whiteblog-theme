@@ -14,7 +14,10 @@ const fileSVG = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="cur
   <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>
 </svg>`;
 
-const SHELL_LANGS = ["bash", "sh", "shell", "zsh", "console", "shell-session", "terminal", "powershell", "ps1"];
+const SHELL_LANGS = ["bash", "sh", "shell", "zsh", "console", "shell-session", "terminal"];
+
+// Rouge aliases shown with their common name
+const LANG_NAMES = { posh: "powershell", pwsh: "powershell", ps1: "powershell", psm1: "powershell", kusto: "kql", plaintext: "text", plain: "text", txt: "text", js: "javascript", ts: "typescript", yml: "yaml", tf: "terraform" };
 
 function getCodeLang(container) {
   const code = container.querySelector("code");
@@ -45,7 +48,7 @@ document.querySelectorAll(".highlight:not(.terminal .highlight) > pre").forEach(
   const wrapper = container.closest(".highlighter-rouge") || container;
   const title = wrapper.dataset.title;
   const isShell = SHELL_LANGS.includes(lang);
-  const langLabel = isShell ? "terminal" : !lang || lang === "plaintext" ? "text" : lang;
+  const langLabel = isShell ? "terminal" : LANG_NAMES[lang] || lang || "text";
   if (isShell) markShellPrompts(block);
 
   const meta = document.createElement("div");

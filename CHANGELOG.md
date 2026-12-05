@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Upgrade notes
+- Sites that copied theme files (`_sass/whiteblog-theme/`, `assets/js/main.js`, `assets/js/theme-toggle.js`, `_includes/*`) override the gem and will not get the new code blocks: delete those copies unless they hold real customizations
+
 ### Added
 - Optional filename in the code block header, set with `{: data-title="_config.yml"}` after a fenced block; the copy button's label includes it
 - Code block header with the language label and the copy button; shell blocks (`bash`, `sh`, `zsh`, `console`, `powershell`…) show a terminal icon and a `terminal` label
@@ -14,6 +17,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - New "lavender ink" syntax theme built on the blog palette, with a light variant for light mode and a dark variant for dark mode and the 404 terminal
 - Code blocks follow the site theme (light block in light mode, bordered block in dark mode); the 404 terminal stays dark as the only window-style illustration
+- Code block labels use common names for Rouge aliases (`posh` → `powershell`, `kusto` → `kql`, `yml` → `yaml`…); PowerShell blocks are labelled as a language, not as `terminal`, since they are usually scripts
 - Missing Rouge token classes styled (`.sa`, `.dl`, `.cpf`, `.fm`, `.kv`, `.mb`, `.gh`, `.gt`, `.pi`…)
 
 ## [0.7.0] - 2026-11-25
