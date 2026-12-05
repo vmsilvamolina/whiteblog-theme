@@ -173,7 +173,7 @@ Chromium or Edge in the usual install locations and on `PATH`; set
 skipped with a warning and the build continues.
 
 Existing PNGs are never overwritten: delete one from `assets/images/previews/`
-to regenerate it. If `pngquant` is on `PATH` the PNG is compressed in place.
+to regenerate it. Drafts are skipped. If `pngquant` is on `PATH` the PNG is compressed in place.
 
 ```bash
 # macOS

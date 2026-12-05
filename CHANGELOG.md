@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- Preview plugin no longer renders PNGs for drafts (`jekyll serve --drafts` left stray images in `assets/images/previews/`)
+
 ## [0.8.0] - 2026-12-05
 
 ### Upgrade notes

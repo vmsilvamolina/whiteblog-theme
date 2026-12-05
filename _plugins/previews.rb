@@ -92,6 +92,9 @@ module Previews
   def self.process(site)
     preview_dir = File.join(site.source, 'assets', 'images', 'previews')
     posts = site.collections['posts'].docs.select do |p|
+      # Drafts (jekyll serve --drafts) would leave stray PNGs behind
+      next false if p.data['draft'] || p.relative_path.to_s.start_with?('_drafts/')
+
       slug = p.data['slug']
       slug && !slug.empty? && !File.exist?(File.join(preview_dir, "#{slug}.png"))
     end
