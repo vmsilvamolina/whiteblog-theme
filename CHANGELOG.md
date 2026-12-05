@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-05
+
 ### Upgrade notes
 - Sites that copied theme files (`_sass/whiteblog-theme/`, `assets/js/main.js`, `assets/js/theme-toggle.js`, `_includes/*`) override the gem and will not get the new code blocks: delete those copies unless they hold real customizations
 
