@@ -60,6 +60,15 @@ Or install it yourself as:
 
     $ gem install whiteblog-theme
 
+Works with Jekyll 3.9 to 4.4. On Jekyll 4.3+ (Dart Sass) the theme's
+stylesheets still use `@import`, which Dart Sass reports as deprecated; to
+hide that warning, add to your `_config.yml`:
+
+```yaml
+sass:
+  silence_deprecations: [import]
+```
+
 ## Configuration
 
 All configuration lives in `_config.yml`.

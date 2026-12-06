@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Jekyll requirement relaxed to `>= 3.9.0, < 5.0`: the theme builds on Jekyll 4.4 (Dart Sass via `jekyll-sass-converter` 3, Rouge 4) with the same CSS and pages as on 4.2. Sites on Jekyll 4.3+ can silence the Sass `@import` deprecation with `sass.silence_deprecations: [import]` (see README)
+
 ### Fixed
 - Preview plugin no longer renders PNGs for drafts (`jekyll serve --drafts` left stray images in `assets/images/previews/`)
 

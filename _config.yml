@@ -26,6 +26,7 @@ plugins:
 
 sass:
   style: compressed
+  silence_deprecations: [import]   # Jekyll >= 4.3 (Dart Sass); ignored by libsass
 
 addons:
   back_to_top            : true                  # true (default), false
