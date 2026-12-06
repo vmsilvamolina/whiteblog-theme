@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-06
+
+### Upgrade notes
+- Reading styles and tables apply to `.prose`, a new class on the content wrapper of the `post`, `page` and `page-wide` layouts. Sites that override those layouts should add `prose` to their `<div id="content">`
+
 ### Added
 - Table styles for post and page content: bordered rounded table, tinted header, row dividers and hover, tabular numbers; on mobile the table fits its content and scrolls horizontally when wider than the screen
 
@@ -21,7 +26,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - Optional filename in the code block header, set with `{: data-title="_config.yml"}` after a fenced block; the copy button's label includes it
-- Code block header with the language label and the copy button; shell blocks (`bash`, `sh`, `zsh`, `console`, `powershell`…) show a terminal icon and a `terminal` label
+- Code block header with the language label and the copy button; shell blocks (`bash`, `sh`, `zsh`, `console`…) show a terminal icon and a `terminal` label
 - Shell prompts (`$`) are highlighted, not selectable and left out when copying
 - Inline `code` renders as a tinted chip
 - Diff blocks highlight full added/removed lines
