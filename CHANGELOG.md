@@ -4,7 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Table styles for post and page content: bordered rounded table, tinted header, row dividers and hover, tabular numbers; on mobile the table fits its content and scrolls horizontally when wider than the screen
+
 ### Changed
+- Post and page content (`.prose`) gets a reading hierarchy: body text at 17px (line-height 1.65) in a slightly softer `--color-body`, headings and bold in `--color-text`, a sized heading scale with spacing, and a mono `#` marker on `h2` (matching the categories page and post previews)
 - Jekyll requirement relaxed to `>= 3.9.0, < 5.0`: the theme builds on Jekyll 4.4 (Dart Sass via `jekyll-sass-converter` 3, Rouge 4) with the same CSS and pages as on 4.2. Sites on Jekyll 4.3+ can silence the Sass `@import` deprecation with `sass.silence_deprecations: [import]` (see README)
 
 ### Fixed

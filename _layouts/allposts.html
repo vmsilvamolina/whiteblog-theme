@@ -10,11 +10,11 @@ layout: page
 
   {% if forloop.first %}
     <h2>{{ year }}</h2>
-    <table>
+    <table class="archive-table">
   {% elsif year != prev_year %}
     </table>
     <h2>{{ year }}</h2>
-    <table>
+    <table class="archive-table">
   {% endif %}
 
   {% assign date_format = "%b %-d" %}
