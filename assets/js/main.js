@@ -143,3 +143,108 @@ document.addEventListener("keydown", function(e) {
     }
   }
 });
+
+// Section links and table of contents for posts and pages
+(function () {
+  const content = document.querySelector(".prose");
+  if (!content) return;
+
+  const headings = Array.from(content.querySelectorAll("h2[id], h3[id]"));
+  const labels = new Map(headings.map((h) => [h, h.textContent.trim()]));
+
+  // "#" link on each heading; clicking it also copies the section URL
+  headings.forEach((heading) => {
+    const anchor = document.createElement("a");
+    anchor.className = "heading-anchor";
+    anchor.href = `#${heading.id}`;
+    anchor.textContent = "#";
+    anchor.setAttribute("aria-label", `Link to section: ${labels.get(heading)}`);
+    heading.prepend(anchor);
+    heading.classList.add("has-anchor");
+  });
+
+  content.addEventListener("click", (e) => {
+    const anchor = e.target.closest(".heading-anchor");
+    if (!anchor || !navigator.clipboard) return;
+    const url = new URL(anchor.getAttribute("href"), window.location.href).href;
+    navigator.clipboard.writeText(url).then(() => {
+      anchor.classList.add("is-copied");
+      setTimeout(() => anchor.classList.remove("is-copied"), 1200);
+    }).catch(() => {});
+  });
+
+  const sidebarToc = document.querySelector(".toc-sidebar");
+  const inlineToc = document.querySelector(".toc-inline");
+  if (!sidebarToc && !inlineToc) return;
+  if (headings.filter((h) => h.tagName === "H2").length < 3) return;
+
+  const list = document.createElement("ul");
+  let current = null;
+  headings.forEach((heading) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `#${heading.id}`;
+    link.textContent = labels.get(heading);
+    link.dataset.target = heading.id;
+    item.appendChild(link);
+    if (heading.tagName === "H3" && current) {
+      let sub = current.querySelector("ul");
+      if (!sub) {
+        sub = document.createElement("ul");
+        current.appendChild(sub);
+      }
+      sub.appendChild(item);
+    } else {
+      list.appendChild(item);
+      current = item;
+    }
+  });
+
+  if (sidebarToc) {
+    const title = document.createElement("p");
+    title.className = "toc-title";
+    title.textContent = "On this page";
+    sidebarToc.append(title, list.cloneNode(true));
+    sidebarToc.hidden = false;
+  }
+  if (inlineToc) {
+    inlineToc.querySelector("nav").appendChild(list.cloneNode(true));
+    inlineToc.hidden = false;
+    inlineToc.addEventListener("click", (e) => {
+      if (e.target.closest("a")) inlineToc.open = false;
+    });
+  }
+
+  // Highlight the section being read
+  const links = Array.from(document.querySelectorAll(".toc a[data-target]"));
+  let active = null;
+  function updateActive() {
+    let id = null;
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top > 120) break;
+      id = heading.id;
+    }
+    if (id === active) return;
+    active = id;
+    links.forEach((link) => link.classList.toggle("is-active", link.dataset.target === id));
+    const scroller = sidebarToc && sidebarToc.querySelector(":scope > ul");
+    const link = scroller && scroller.querySelector(".is-active");
+    if (link) {
+      const box = scroller.getBoundingClientRect();
+      const pos = link.getBoundingClientRect();
+      if (pos.top < box.top || pos.bottom > box.bottom) {
+        scroller.scrollTop += pos.top - box.top - box.height / 3;
+      }
+    }
+  }
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      updateActive();
+      ticking = false;
+    });
+  }, { passive: true });
+  updateActive();
+})();

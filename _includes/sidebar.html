@@ -91,4 +91,7 @@
             </ul>
         </ul>
     </section>
+    {% if page.layout == "post" and page.toc != false and site.addons.toc != false %}
+    <nav class="toc toc-sidebar" aria-label="Table of contents" hidden></nav>
+    {% endif %}
 </aside>

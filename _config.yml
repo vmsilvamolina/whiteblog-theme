@@ -32,6 +32,7 @@ addons:
   back_to_top            : true                  # true (default), false
   share_post             : true                  # true (default), false
   old_post_warning       : false                 # true, false (default)
+  toc                    : true                  # true (default), false. Per post: toc: false
   related_posts:
     enabled              : true                  # true (default), false
     limit                : 3                     # max related posts to show

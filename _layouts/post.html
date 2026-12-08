@@ -50,6 +50,15 @@ layout: default
     {% assign date_format = site.theme.date_format | default: "%b %-d, %Y" %}
     {{ page.date | date: date_format }}
   </time>
+  {% if page.last_modified_at %}
+    {% assign modified_day = page.last_modified_at | date: "%Y%m%d" | plus: 0 %}
+    {% assign published_day = page.date | date: "%Y%m%d" | plus: 0 %}
+    {% if modified_day > published_day %}
+      <span class="post-updated">Updated
+        <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: date_format }}</time>
+      </span>
+    {% endif %}
+  {% endif %}
   {% assign words = content | number_of_words %}
   {% assign reading_minutes = words | divided_by: 200 | plus: 1 %}
   <span aria-label="{{ reading_minutes }} minute read">{{ reading_minutes }} min read</span>
@@ -83,6 +92,13 @@ layout: default
 </div>
     </header>
 
+    {% if page.toc != false and site.addons.toc != false %}
+    <details class="toc toc-inline" hidden>
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents"></nav>
+    </details>
+    {% endif %}
+
     <div class="text-justify prose" id="content">
       {{ content }}
     </div>
@@ -97,7 +113,8 @@ layout: default
       {% endif %}
     </div>
     
-    <div class="row">
+    {% if site.addons.share_post or site.addons.back_to_top %}
+    <div class="post-end">
       {% if site.addons.share_post %}
         {% include sharepost.html %}
       {% endif %}
@@ -105,8 +122,8 @@ layout: default
       {% if site.addons.back_to_top %}
         {% include backtotop.html %}
       {% endif %}
-
     </div>
+    {% endif %}
 
   </article>
 </div>

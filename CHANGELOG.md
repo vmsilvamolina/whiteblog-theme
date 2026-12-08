@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Table of contents for posts with 3+ `##` sections: sticky in the sidebar on desktop with the current section highlighted, collapsible "On this page" above the post on mobile. `addons.toc: false` turns it off site-wide, `toc: false` per post
+- Section links: `##` and `###` headings get a `#` link (always visible on `h2`, on hover on `h3`) that also copies the section URL
+- "Updated <date>" in the post meta when `last_modified_at` is later than the publish date
+
+### Changed
+- Post ending: share links are now compact X / LinkedIn pills and share a divided row with a round back-to-top button aligned to the content edge, instead of sitting loose under the related posts. Sites that override `sharepost.html` or `backtotop.html` should review their copies (`.float-abajo` and `.float-end` were removed)
+
+### Fixed
+- Footer sat right against the end of the content (and against the sticky sidebar at the end of long posts); it now has top spacing and a subtle divider
+
 ## [0.9.0] - 2026-12-06
 
 ### Upgrade notes

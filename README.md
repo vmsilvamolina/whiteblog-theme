@@ -93,6 +93,7 @@ addons:
   back_to_top      : true    # back-to-top button
   share_post       : true    # share buttons on posts
   old_post_warning : false   # banner on old posts
+  toc              : true    # table of contents on posts with 3+ sections
   related_posts:
     enabled        : true    # related posts section at the end of a post
     limit          : 3       # max related posts to show
@@ -171,6 +172,17 @@ analytics:
   meta tags, a page-specific stylesheet, etc.).
 - `slug` — overrides the slug used for the preview PNG path,
   `assets/images/previews/<slug>.png`.
+- `toc: false` — hides the table of contents on one post.
+- `last_modified_at` — shows "Updated <date>" next to the publish date (only
+  when it is later than `date`) and feeds `dateModified` in the JSON-LD.
+
+### Long posts
+
+Posts with three or more `##` sections get a table of contents built from
+their `##` and `###` headings: sticky in the sidebar on desktop, highlighting
+the section being read, and collapsible above the post on mobile. Every `##`
+and `###` heading gets a `#` link to its section; clicking it also copies the
+URL. Both need JavaScript; without it the post reads as before.
 
 ## Post preview plugin
 
