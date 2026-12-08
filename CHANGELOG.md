@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-08
+
 ### Added
 - Table of contents for posts with 3+ `##` sections: sticky in the sidebar on desktop with the current section highlighted, collapsible "On this page" above the post on mobile. `addons.toc: false` turns it off site-wide, `toc: false` per post
 - Section links: `##` and `###` headings get a `#` link (always visible on `h2`, on hover on `h3`) that also copies the section URL
