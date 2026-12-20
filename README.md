@@ -27,8 +27,14 @@ estimates, and pluggable comment providers.
   falling back to the most recent posts when there's no category overlap.
 - **Post previews** — `_plugins/previews.rb` renders a social PNG per post
   (see [Post preview plugin](#post-preview-plugin) for system requirements).
-- **SEO** — meta description, Open Graph and Twitter tags, and JSON-LD
-  `BlogPosting`, all derived from the post excerpt.
+- **SEO** — meta description, Open Graph (`article:*`, `og:locale`) and
+  Twitter tags, JSON-LD `BlogPosting` and `Person`, optional `seo_title` and
+  per-page `lang` (see [SEO](#seo)).
+- **Post components** — opt-in series box, "Key findings" (`tldr`) and "Lab
+  environment" boxes (see [Post components](#post-components)).
+- **Hub pages** — `hub` layout listing every post with a given tag.
+- **Self-hosted fonts** — Geist and Geist Mono served from `assets/fonts/`,
+  no requests to Google Fonts.
 - **Accessibility** — skip link, ARIA labels, accessible pagination,
   keyboard-dismissable mobile nav, WCAG AA contrast.
 - **Callouts** — Obsidian-style `> [!note]` blocks (see [Callouts](#callouts)).
@@ -84,7 +90,32 @@ All configuration lives in `_config.yml`.
 | `page-wide` | Static page without sidebar            |
 | `error`     | Centered page without title or sidebar (used by the 404 page) |
 | `allposts`  | Full post listing                      |
+| `hub`       | Topic page: intro text plus every post tagged `hub_tag` |
 | `categories`| Category view                          |
+
+### Site and author
+
+```yaml
+title: "My blog"                  # logo text in the header
+seo_title: "My blog — Cloud security notes"  # optional: <title>, og:site_name, RSS link title
+lang: en                          # <html lang>, og:locale, JSON-LD inLanguage
+# locale: en_US                   # optional og:locale override (derived from lang)
+
+author:
+  name        : "Jane Doe"
+  avatar      : "/assets/images/avatar.jpg"
+  bio         : "One or two lines, shown under the name in the sidebar (desktop)"
+  job_title   : "Cloud Security Engineer"     # JSON-LD Person.jobTitle
+  knows_about :                               # JSON-LD Person.knowsAbout
+    - Azure
+    - Terraform
+  x           : "janedoe"                     # also twitter:creator
+  linkedin    : "jane-doe-123"
+  github      : "janedoe"
+```
+
+`seo_title` falls back to `title` when it is not set. `uri`, `x`, `linkedin`,
+`github` and `stackoverflow` become the `sameAs` links of the JSON-LD `Person`.
 
 ### Addons
 
@@ -174,7 +205,70 @@ analytics:
   `assets/images/previews/<slug>.png`.
 - `toc: false` — hides the table of contents on one post.
 - `last_modified_at` — shows "Updated <date>" next to the publish date (only
-  when it is later than `date`) and feeds `dateModified` in the JSON-LD.
+  when it is later than `date`) and feeds `dateModified` in the JSON-LD and
+  `article:modified_time`.
+- `lang` — language of one page or post (`lang: es`), overriding `site.lang`.
+- `tags` — become `article:tag` meta tags and the JSON-LD `keywords`.
+- `tldr`, `lab`, `series` — post boxes, see [Post components](#post-components).
+- `hub_tag` — for the `hub` layout, see [Hub pages](#hub-pages).
+- `json_ld: person` — adds the JSON-LD `Person` to a page (home and `/about/`
+  already get it).
+
+### SEO
+
+Every page gets a meta description, canonical URL, Open Graph and Twitter
+tags. Posts add `article:published_time`, `article:modified_time`,
+`article:author` and one `article:tag` per tag; `twitter:creator` comes from
+`author.x`. `og:image` is the post preview PNG, or the author avatar.
+
+JSON-LD: posts get a `BlogPosting` (headline, dates, image, keywords, section,
+language) whose author is a full `Person`; the home page and `/about/` get the
+`Person` alone. Set `url` in `_config.yml` so every URL in them is absolute.
+Check the result with Google's [Rich Results Test](https://search.google.com/test/rich-results)
+and the [Schema Markup Validator](https://validator.schema.org/).
+
+### Post components
+
+All optional, set in the post front matter, rendered between the post header
+and the table of contents:
+
+```yaml
+series: "Azure landing zones"   # same value on every part
+tldr:                           # "Key findings" box, inline Markdown allowed
+  - Public blob access was **on** in 3 of 5 storage accounts
+  - Defender for Storage flagged none of them
+lab:                            # "Lab environment" box, every key optional
+  tested: 2026-12-18
+  versions:
+    - Terraform 1.10.3
+    - azurerm 4.14.0
+  region: East US 2
+  cost: "~ USD 0.40 / hour"
+  repo: https://github.com/user/lab-repo
+```
+
+- **Series** — lists every post with the same `series`, oldest first, with
+  "Part N of M" and links to the previous and next part.
+- **Key findings** — `tldr` as a list (or a single string).
+- **Lab environment** — test date, versions (list or string), region, cost
+  and repository link.
+
+### Hub pages
+
+A topic page with an intro followed by every post tagged `hub_tag` (or, when
+no post has the tag, in the category of that name), newest first:
+
+```markdown
+---
+layout: hub
+title: Azure
+permalink: /azure/
+hub_tag: azure
+hub_heading: "Azure posts"   # optional, defaults to "Posts"
+---
+
+Intro text in Markdown.
+```
 
 ### Long posts
 
@@ -226,6 +320,7 @@ time, so posts written in Obsidian render the same on the blog. GitHub alerts
 | tip | `tip`, `hint`, `important`, `success`, `done` |
 | warning | `warning`, `caution`, `attention` |
 | danger | `danger`, `error`, `failure`, `bug` |
+| finding | `finding`, `findings`, `result` |
 
 Without a title, a default one is used (`Note`, `Tip`, `Warning`, ...).
 Unknown types render as `note` with the type as title. The foldable markers
@@ -234,6 +329,15 @@ Unknown types render as `note` with the type as title. The foldable markers
 Jekyll does not load plugins from a gem theme: copy `_plugins/callouts.rb` into
 your site's `_plugins/` folder. Like any custom plugin, it does not run on
 GitHub Pages' `--safe` build.
+
+Without the plugin, a kramdown class after a blockquote gives the same styles
+(without the automatic title): `.callout-note`, `.callout-tip`,
+`.callout-warning`, `.callout-danger` or `.callout-finding`.
+
+```markdown
+> **Heads up:** this lab creates billable resources.
+{: .callout-warning}
+```
 
 ## Code blocks
 

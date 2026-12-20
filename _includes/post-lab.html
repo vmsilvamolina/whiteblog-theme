@@ -1,0 +1,26 @@
+{% comment %}
+  "Lab environment" box from `lab`: tested (date), versions (list or
+  string), region, cost and repo (URL). Every key is optional.
+{% endcomment %}
+{% assign lab = page.lab %}
+{% assign date_format = site.theme.date_format | default: "%b %-d, %Y" %}
+<section class="post-box post-lab" aria-labelledby="post-lab-title">
+  <p class="post-box-title" id="post-lab-title">Lab environment</p>
+  <dl>
+    {% if lab.tested %}
+    <div><dt>Tested</dt><dd><time datetime="{{ lab.tested | date: '%Y-%m-%d' }}">{{ lab.tested | date: date_format }}</time></dd></div>
+    {% endif %}
+    {% if lab.versions %}
+    <div><dt>Versions</dt><dd>{{ lab.versions | join: " · " | escape }}</dd></div>
+    {% endif %}
+    {% if lab.region %}
+    <div><dt>Region</dt><dd>{{ lab.region | escape }}</dd></div>
+    {% endif %}
+    {% if lab.cost %}
+    <div><dt>Cost</dt><dd>{{ lab.cost | escape }}</dd></div>
+    {% endif %}
+    {% if lab.repo %}
+    <div><dt>Repo</dt><dd><a href="{{ lab.repo }}" target="_blank" rel="noopener noreferrer">{{ lab.repo | remove: 'https://' | remove: 'http://' | escape }}</a></dd></div>
+    {% endif %}
+  </dl>
+</section>

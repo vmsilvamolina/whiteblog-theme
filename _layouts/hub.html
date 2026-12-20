@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% comment %}
+  Topic hub: intro text (the page content) followed by every post tagged
+  with `hub_tag`, newest first. Falls back to a category with the same
+  name when no post carries the tag.
+{% endcomment %}
+{% assign hub_posts = site.tags[page.hub_tag] | default: site.categories[page.hub_tag] %}
+{% unless hub_posts %}{% assign hub_posts = "" | split: "" %}{% endunless %}
+{% assign date_format = site.theme.date_format | default: "%b %-d, %Y" %}
+<div class="container">
+  <article class="post hub">
+    <div id="navigation-space" class="row-grid">
+    </div>
+    <header>
+      <h1>
+        <span class="underline">{{ page.title | escape }}</span>
+      </h1>
+    </header>
+    <div id="content" class="prose">
+      {{ content }}
+    </div>
+
+    <section class="hub-posts" aria-labelledby="hub-posts-heading">
+      <h2 id="hub-posts-heading" class="hub-posts-heading">
+        {{ page.hub_heading | default: "Posts" }}
+        <span class="hub-posts-count">{{ hub_posts.size }}</span>
+      </h2>
+      {% if hub_posts.size > 0 %}
+      <ul>
+        {% for post in hub_posts %}
+        <li class="post-resume">
+          <h3 class="post-resume-title">
+            <a href="{{ post.url | relative_url }}">
+              <span class="underline">{{ post.title | escape }}</span>
+            </a>
+          </h3>
+          <span class="text-secondary"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time></span>
+          {% if post.description or post.excerpt %}
+          <p class="hub-post-excerpt">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 180 }}</p>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-secondary">No posts yet.</p>
+      {% endif %}
+    </section>
+  </article>
+</div>

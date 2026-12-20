@@ -1,0 +1,44 @@
+{% comment %}
+  Series box: every post with the same `series` value, oldest first,
+  with links to the previous and next part.
+{% endcomment %}
+{% assign series_posts = site.posts | where: "series", page.series | sort: "date" %}
+{% if series_posts.size > 1 %}
+{% for post in series_posts %}
+  {% if post.url == page.url %}
+    {% assign series_index = forloop.index %}
+    {% assign series_prev = forloop.index0 | minus: 1 %}
+    {% assign series_next = forloop.index %}
+  {% endif %}
+{% endfor %}
+<nav class="post-box post-series" aria-label="Series: {{ page.series | escape }}">
+  <details>
+    <summary>
+      <span class="post-box-title">Series</span>
+      <span class="post-series-name">{{ page.series | escape }}</span>
+      <span class="post-series-count">Part {{ series_index }} of {{ series_posts.size }}</span>
+    </summary>
+    <ol>
+      {% for post in series_posts %}
+      <li>
+        {% if post.url == page.url %}
+          <span aria-current="page">{{ post.title | escape }}</span>
+        {% else %}
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </details>
+  <div class="post-series-nav">
+    {% if series_prev >= 0 %}
+      {% assign prev_post = series_posts[series_prev] %}
+      <a class="post-series-prev" href="{{ prev_post.url | relative_url }}" title="{{ prev_post.title | escape }}">&larr; Previous part</a>
+    {% endif %}
+    {% if series_next < series_posts.size %}
+      {% assign next_post = series_posts[series_next] %}
+      <a class="post-series-next" href="{{ next_post.url | relative_url }}" title="{{ next_post.title | escape }}">Next part &rarr;</a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}

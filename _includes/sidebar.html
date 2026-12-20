@@ -5,6 +5,9 @@
           <img class="about-image-small" src="{{ site.author.avatar }}" alt="{{ site.author.name }}" loading="lazy">
         </picture>
         <h2>{{ site.author.name }}</h2>
+        {% if site.author.bio %}
+        <p class="author-bio">{{ site.author.bio | strip_html | strip }}</p>
+        {% endif %}
     </section>
     <section class="useful-links">
         <ul>

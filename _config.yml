@@ -1,6 +1,9 @@
 # Site Settings
 title: whiteblog-theme
+seo_title: "whiteblog-theme — Minimal Jekyll theme for technical blogs" # optional: <title>, og:site_name and RSS title; defaults to title
 description: "A minimal Jekyll theme for technical blogs with dark mode, categories, and search."
+lang: en                 # <html lang>, og:locale and JSON-LD inLanguage. Per page: lang: es
+# locale: en_US          # optional og:locale override (derived from lang when empty)
 
 
 # Site Author
@@ -8,7 +11,12 @@ author:
   name             : "Victor Silva"
   avatar           : "/assets/images/avatar.jpg"
   about-photo      : "/assets/images/bio-photo.jpg"
-  bio              : 
+  bio              : "Cloud security engineer writing about Azure, Terraform and DevSecOps."
+  job_title        : "Cloud Security Engineer"   # JSON-LD Person.jobTitle
+  knows_about      :                             # JSON-LD Person.knowsAbout
+    - Cloud security
+    - Azure
+    - Terraform
   location         : "Montevideo, Uruguay"
   uri              :
   x                : "vmsilvamolina"

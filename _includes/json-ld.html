@@ -1,0 +1,57 @@
+{% comment %}
+  Structured data (schema.org JSON-LD).
+  - Posts: BlogPosting, with the author as a full Person.
+  - Home, /about/ and any page with `json_ld: person`: Person.
+  Person data comes from site.author: name, avatar, bio, job_title,
+  knows_about (list) and sameAs built from uri / x / linkedin / github /
+  stackoverflow. Called from head.html with include.image (absolute URL).
+{% endcomment %}
+{% assign _author = site.author %}
+{% assign _same_as = "" | split: "" %}
+{% if _author.uri %}{% assign _same_as = _same_as | push: _author.uri %}{% endif %}
+{% if _author.linkedin %}{% capture _u %}https://www.linkedin.com/in/{{ _author.linkedin }}{% endcapture %}{% assign _same_as = _same_as | push: _u %}{% endif %}
+{% if _author.github %}{% capture _u %}https://github.com/{{ _author.github }}{% endcapture %}{% assign _same_as = _same_as | push: _u %}{% endif %}
+{% if _author.x %}{% capture _u %}https://x.com/{{ _author.x }}{% endcapture %}{% assign _same_as = _same_as | push: _u %}{% endif %}
+{% if _author.stackoverflow %}{% capture _u %}https://stackoverflow.com/users/{{ _author.stackoverflow }}{% endcapture %}{% assign _same_as = _same_as | push: _u %}{% endif %}
+
+{% capture _person %}{
+    "@type": "Person",
+    "@id": {{ '/#person' | absolute_url | jsonify }},
+    "name": {{ _author.name | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }}{% if _author.avatar %},
+    "image": {{ _author.avatar | absolute_url | jsonify }}{% endif %}{% if _author.job_title %},
+    "jobTitle": {{ _author.job_title | jsonify }}{% endif %}{% if _author.bio %},
+    "description": {{ _author.bio | strip_html | strip | jsonify }}{% endif %}{% if _author.knows_about %},
+    "knowsAbout": {{ _author.knows_about | jsonify }}{% endif %}{% if _same_as.size > 0 %},
+    "sameAs": {{ _same_as | jsonify }}{% endif %}
+  }{% endcapture %}
+
+{% if page.layout == "post" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.excerpt | strip_html | strip_newlines | truncate: 200 | default: page.description | default: site.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+  "inLanguage": {{ page.lang | default: site.lang | default: 'en' | jsonify }}{% if include.image %},
+  "image": {{ include.image | jsonify }}{% endif %}{% if page.tags.size > 0 %},
+  "keywords": {{ page.tags | join: ", " | jsonify }}{% endif %}{% if page.categories.size > 0 %},
+  "articleSection": {{ page.categories | first | jsonify }}{% endif %},
+  "author": {{ _person }},
+  "publisher": { "@id": {{ '/#person' | absolute_url | jsonify }} }
+}
+</script>
+{% elsif page.layout == "home" or page.url == "/about/" or page.json_ld == "person" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+  {{ _person }}
+  ]
+}
+</script>
+{% endif %}

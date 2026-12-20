@@ -1,26 +1,6 @@
 ---
 layout: default
 ---
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ page.title | jsonify }},
-  "datePublished": "{{ page.date | date_to_xmlschema }}",
-  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
-  "url": "{{ page.url | absolute_url }}",
-  "description": {{ page.excerpt | strip_html | truncate: 200 | default: page.description | default: site.description | jsonify }},
-  "author": {
-    "@type": "Person",
-    "name": {{ site.author.name | jsonify }},
-    "url": {{ site.url | jsonify }}
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": {{ site.author.name | jsonify }}
-  }
-}
-</script>
 <div class="container">
   <article class="post">
 
@@ -91,6 +71,18 @@ layout: default
   </h5>
 </div>
     </header>
+
+    {% if page.series %}
+      {% include post-series.html %}
+    {% endif %}
+
+    {% if page.tldr %}
+      {% include post-tldr.html %}
+    {% endif %}
+
+    {% if page.lab %}
+      {% include post-lab.html %}
+    {% endif %}
 
     {% if page.toc != false and site.addons.toc != false %}
     <details class="toc toc-inline" hidden>

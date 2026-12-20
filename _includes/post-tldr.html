@@ -1,0 +1,12 @@
+{% comment %}
+  "Key findings" box from `tldr` (a list, or a single string).
+  Items are rendered as inline Markdown.
+{% endcomment %}
+<section class="post-box post-tldr" aria-labelledby="post-tldr-title">
+  <p class="post-box-title" id="post-tldr-title">Key findings</p>
+  <ul>
+    {% for item in page.tldr %}
+    <li>{{ item | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+    {% endfor %}
+  </ul>
+</section>
