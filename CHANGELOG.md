@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-24
+
+### Upgrade notes
+- Fonts are now self-hosted: sites that override `_includes/head.html` should drop the Google Fonts `<link>` tags (and the `og:article:*` meta tags, now `article:*`). Sites that override `post.html` should remove its inline JSON-LD `<script>`, which moved to `_includes/json-ld.html`
+
+### Added
+- `seo_title`: used in `<title>`, `og:site_name` and the RSS link title, while `title` stays as the header logo. Falls back to `title`
+- JSON-LD `Person` (name, image, `jobTitle`, `description`, `knowsAbout`, `sameAs` from uri / x / linkedin / github / stackoverflow) on the home page and `/about/` (or any page with `json_ld: person`), and as the author of every `BlogPosting`
+- JSON-LD `BlogPosting` now includes `image` (post preview), `keywords` (tags), `articleSection`, `inLanguage` and `mainEntityOfPage`
+- New author keys: `author.job_title`, `author.knows_about`
+- Meta tags: `article:modified_time`, `article:tag` per tag, `og:locale` (from `lang`, or `site.locale` / `page.locale`) and `twitter:creator` (from `author.x`)
+- Post components from front matter: series box (`series`) with part list and previous / next links, "Key findings" box (`tldr`) and "Lab environment" box (`lab`: tested, versions, region, cost, repo)
+- `finding` callout variant (`[!finding]`, `[!findings]`, `[!result]`), and callout styles usable without the plugin through kramdown classes (`{: .callout-warning}`)
+- `hub` layout: intro text plus every post tagged `hub_tag`, newest first
+- Sidebar shows `author.bio` under the name (desktop only)
+
+### Changed
+- Geist and Geist Mono are self-hosted (`assets/fonts/`, latin + latin-ext, `font-display: swap`, latin Geist preloaded) instead of loaded from Google Fonts
+- `og:article:published_time` / `og:article:author` renamed to the correct `article:published_time` / `article:author`
+- `og:image`, `twitter:image` and the favicon use `absolute_url` / `relative_url`, so they respect `baseurl`
+
 ## [0.10.0] - 2026-12-08
 
 ### Added
