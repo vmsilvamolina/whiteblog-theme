@@ -978,6 +978,22 @@ p {
     flex-direction: column;
     max-height: calc(100vh - 3rem);
   }
+
+  // Buy Me a Coffee button (64px, fixed bottom-left inside the sidebar
+  // column): keep the sticky TOC above it. --bmc-y-margin is set on <body>
+  // from addons.buymeacoffee.y_margin in default.html.
+  .has-bmc-left {
+    --bmc-clearance: calc(64px + var(--bmc-y-margin, 18px) + 1rem);
+  }
+
+  .has-bmc-left aside:has(.toc-sidebar:not([hidden])) {
+    max-height: calc(100vh - 3rem - var(--bmc-clearance));
+  }
+
+  // Fade the bottom of the sidebar TOC while there is more to scroll
+  .toc-sidebar > ul.has-more {
+    mask-image: linear-gradient(to bottom, black calc(100% - 2.5rem), transparent);
+  }
 }
 
 @media screen and (max-width: 949px) {

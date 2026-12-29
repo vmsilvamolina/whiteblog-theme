@@ -139,6 +139,12 @@ addons:
     y_margin       : "18"
 ```
 
+With the widget on the left (`position: "left"`), its button sits in the
+sidebar column on desktop. The sticky table of contents then stops above it:
+its height is reduced by the button (64px) plus `y_margin` and a small gap,
+and the list scrolls inside, with a bottom fade while there are more entries.
+With `position: "right"` or an empty `id`, nothing changes.
+
 ### Comments
 
 Set `comments.provider` and fill in the matching block. Any other blocks are

@@ -237,6 +237,19 @@ document.addEventListener("keydown", function(e) {
       }
     }
   }
+
+  // Mark the sidebar TOC while it has entries below the fold (bottom fade)
+  const sidebarList = sidebarToc && sidebarToc.querySelector(":scope > ul");
+  function updateOverflow() {
+    if (!sidebarList) return;
+    const more = sidebarList.scrollTop + sidebarList.clientHeight < sidebarList.scrollHeight - 1;
+    sidebarList.classList.toggle("has-more", more);
+  }
+  if (sidebarList) {
+    sidebarList.addEventListener("scroll", updateOverflow, { passive: true });
+    window.addEventListener("resize", updateOverflow, { passive: true });
+  }
+
   let ticking = false;
   window.addEventListener("scroll", () => {
     if (ticking) return;
@@ -247,4 +260,5 @@ document.addEventListener("keydown", function(e) {
     });
   }, { passive: true });
   updateActive();
+  updateOverflow();
 })();

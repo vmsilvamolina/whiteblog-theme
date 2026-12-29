@@ -5,7 +5,14 @@
 
 {% include head.html %}
 
+{%- assign bmc = site.addons.buymeacoffee -%}
+{%- assign bmc_position = bmc.position | default: "" | downcase -%}
+{%- if bmc.id and bmc.id != "" and bmc_position == "left" -%}
+  {%- assign bmc_y_margin = bmc.y_margin | default: 18 -%}
+<body class="has-bmc-left" style="--bmc-y-margin: {{ bmc_y_margin }}px">
+{%- else -%}
 <body>
+{%- endif %}
   <a href="#main-content" class="skip-link">Skip to main content</a>
   {% include header.html %}
 
