@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-29
+
+### Fixed
+- Keep sidebar TOC clear of the Buy Me a Coffee button: with the widget on the left, the sticky TOC on desktop stops above the button (64px + `y_margin` + a gap) and scrolls inside. `default.html` adds `has-bmc-left` and `--bmc-y-margin` to `<body>`; nothing changes with `position: "right"` or without a `buymeacoffee.id`
+
+### Added
+- Bottom fade on the sidebar TOC while it has more entries to scroll
+
 ## [0.11.0] - 2026-12-24
 
 ### Upgrade notes
