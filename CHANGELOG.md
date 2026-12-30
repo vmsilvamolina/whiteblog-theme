@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-30
+
+### Fixed
+- Sidebar TOC on desktop: only the TOC is sticky now, not the whole sidebar, so the avatar, bio and links scroll away and the list gets nearly the full viewport height (at 1300×820 it went from about 4 entries to the whole viewport)
+- The TOC no longer runs under the Buy Me a Coffee button before it sticks: `fitToc()` in `main.js` sizes it (`--toc-max`) down to the button's top, or to the viewport bottom without the widget. Without JS, the 0.11.1 CSS clearance is the fallback
+
+### Changed
+- On posts with a sidebar TOC, the sidebar spans the whole content column, so its right border now runs down to the end of the post. Sites that override `main.js` or the sidebar styles should review their copies
+
 ## [0.11.1] - 2026-12-29
 
 ### Fixed
