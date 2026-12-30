@@ -970,24 +970,32 @@ p {
     display: none;
   }
 
+  // The aside spans the whole column and only the TOC sticks inside it, so
+  // the avatar and links scroll away and the list gets the viewport height
   aside:has(.toc-sidebar:not([hidden])) {
-    position: sticky;
-    top: 1.5rem;
-    align-self: flex-start;
+    align-self: stretch;
+    height: auto;
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - 3rem);
+  }
+
+  // --toc-max is set by fitToc() in main.js (space down to the viewport
+  // bottom or the Buy Me a Coffee button); these are the no-JS fallbacks
+  .toc-sidebar:not([hidden]) {
+    position: sticky;
+    top: 1.5rem;
+    max-height: var(--toc-max, calc(100vh - 3rem));
   }
 
   // Buy Me a Coffee button (64px, fixed bottom-left inside the sidebar
-  // column): keep the sticky TOC above it. --bmc-y-margin is set on <body>
-  // from addons.buymeacoffee.y_margin in default.html.
+  // column). --bmc-y-margin is set on <body> from
+  // addons.buymeacoffee.y_margin in default.html.
   .has-bmc-left {
     --bmc-clearance: calc(64px + var(--bmc-y-margin, 18px) + 1rem);
   }
 
-  .has-bmc-left aside:has(.toc-sidebar:not([hidden])) {
-    max-height: calc(100vh - 3rem - var(--bmc-clearance));
+  .has-bmc-left .toc-sidebar:not([hidden]) {
+    max-height: var(--toc-max, calc(100vh - 3rem - var(--bmc-clearance)));
   }
 
   // Fade the bottom of the sidebar TOC while there is more to scroll

@@ -245,9 +245,43 @@ document.addEventListener("keydown", function(e) {
     const more = sidebarList.scrollTop + sidebarList.clientHeight < sidebarList.scrollHeight - 1;
     sidebarList.classList.toggle("has-more", more);
   }
+
+  // Size the sticky sidebar TOC to the space it really has: from its top (or
+  // the sticky offset) down to the viewport bottom, or to the Buy Me a Coffee
+  // button when it sits under the TOC. Without JS, the CSS fallback applies.
+  const desktop = window.matchMedia("(min-width: 950px)");
+  const GAP = 24;
+  function fitToc() {
+    if (!sidebarToc || sidebarToc.hidden || !desktop.matches) return;
+    const box = sidebarToc.getBoundingClientRect();
+    const top = Math.max(box.top, GAP);
+    let bottom = window.innerHeight - GAP;
+    const button = document.getElementById("bmc-wbtn");
+    if (button) {
+      const btn = button.getBoundingClientRect();
+      if (btn.width && btn.left < box.right && btn.right > box.left) {
+        bottom = Math.min(bottom, btn.top - 16);
+      }
+    }
+    sidebarToc.style.setProperty("--toc-max", `${Math.max(Math.round(bottom - top), 120)}px`);
+    updateOverflow();
+  }
+
   if (sidebarList) {
     sidebarList.addEventListener("scroll", updateOverflow, { passive: true });
-    window.addEventListener("resize", updateOverflow, { passive: true });
+    window.addEventListener("resize", fitToc, { passive: true });
+    window.addEventListener("load", fitToc);
+    if (!document.getElementById("bmc-wbtn") && document.querySelector('script[data-name="BMC-Widget"]')) {
+      // the widget injects its button after load
+      const observer = new MutationObserver(() => {
+        if (document.getElementById("bmc-wbtn")) {
+          observer.disconnect();
+          fitToc();
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+      setTimeout(() => observer.disconnect(), 15000);
+    }
   }
 
   let ticking = false;
@@ -256,9 +290,11 @@ document.addEventListener("keydown", function(e) {
     ticking = true;
     requestAnimationFrame(() => {
       updateActive();
+      fitToc();
       ticking = false;
     });
   }, { passive: true });
   updateActive();
+  fitToc();
   updateOverflow();
 })();

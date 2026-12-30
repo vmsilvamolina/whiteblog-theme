@@ -140,10 +140,9 @@ addons:
 ```
 
 With the widget on the left (`position: "left"`), its button sits in the
-sidebar column on desktop. The sticky table of contents then stops above it:
-its height is reduced by the button (64px) plus `y_margin` and a small gap,
-and the list scrolls inside, with a bottom fade while there are more entries.
-With `position: "right"` or an empty `id`, nothing changes.
+sidebar column on desktop, and the sticky table of contents stops 16px above
+it (see [Long posts](#long-posts)). With `position: "right"` or an empty `id`,
+nothing changes.
 
 ### Comments
 
@@ -280,7 +279,11 @@ Intro text in Markdown.
 
 Posts with three or more `##` sections get a table of contents built from
 their `##` and `###` headings: sticky in the sidebar on desktop, highlighting
-the section being read, and collapsible above the post on mobile. Every `##`
+the section being read, and collapsible above the post on mobile. On desktop
+only the table of contents sticks (the avatar and links scroll away), and it
+is sized to the space it has: down to the bottom of the viewport, or to the
+Buy Me a Coffee button when that sits under it. Longer lists scroll inside,
+with a bottom fade while there are more entries. Every `##`
 and `###` heading gets a `#` link to its section; clicking it also copies the
 URL. Both need JavaScript; without it the post reads as before.
 
